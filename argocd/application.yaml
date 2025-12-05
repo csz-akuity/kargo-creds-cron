@@ -15,7 +15,7 @@ spec:
       valueFiles:
         - values.yaml
   destination:
-    server: https://kubernetes.default.svc
+    server: https://cluster-local-k3d:8001
     namespace: akuity
   syncPolicy:
     automated:
