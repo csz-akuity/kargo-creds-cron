@@ -6,6 +6,9 @@ metadata:
 spec:
   schedule: {{ .Values.cronJob.schedule | quote }}
   concurrencyPolicy: Forbid
+  {{- if hasKey .Values.cronJob "suspend" }}
+  suspend: {{ .Values.cronJob.suspend }}
+  {{- end }}
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
   jobTemplate:
