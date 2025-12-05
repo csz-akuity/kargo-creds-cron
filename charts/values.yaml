@@ -4,11 +4,12 @@ namespace: akuity
 image:
   repository: quay.io/34fathombelow/kargo-creds
   tag: ""  # default is the chart version
-  pullPolicy: Always
+  pullPolicy: IfNotPresent  # Use IfNotPresent for local development to avoid registry pulls
 
 cronJob:
   name: kargo-creds-cron
   schedule: "0 */10 * * *" # every 10 hours
+  suspend: true  # Set to false to enable the CronJob
 
 rbac:
   create: true   # controls ServiceAccount, Role, RoleBinding as a single unit
@@ -23,13 +24,10 @@ apiSecret:
 env:
   # Default control plane URL
   serverUrl: https://akuity.cloud
-
   # Akuity organization name
-  orgName: akuity-org
-
+  orgName: akuity
   # Kargo instance name inside the org
-  kargoInstanceName: kargo-instance-name
-
+  kargoInstanceName: kargo-cristina
   # Additional env vars to pass
   # extra:
   #   - name: HTTP_PROXY
